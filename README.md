@@ -37,3 +37,5 @@ for d in */*/; do python3 openspec/specs/design-directory/check_design.py "$d" |
 ## Suites
 
 Suites are added one at a time; each suite is a top-level directory of design directories.
+
+- [`processors/`](processors): RISC-V processor cores: picorv32, picosoc, serv and ibex.
