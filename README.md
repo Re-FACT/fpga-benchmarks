@@ -39,3 +39,4 @@ for d in */*/; do python3 openspec/specs/design-directory/check_design.py "$d" |
 Suites are added one at a time; each suite is a top-level directory of design directories.
 
 - [`processors/`](processors): RISC-V processor cores: picorv32, picosoc, serv and ibex.
+- [`vtr_benchmarks/`](vtr_benchmarks): the 22 circuits of the VTR benchmark set, copied from the Verilog-to-Routing project.
