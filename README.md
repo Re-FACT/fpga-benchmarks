@@ -1,1 +1,39 @@
 # fpga-benchmarks
+
+Benchmark designs for evaluating FPGA and eFPGA architectures and CAD flows. The designs do not depend on a device, a vendor or a tool: every design is one directory in the format defined by the design-directory specification, so any flow can read it and any tool can check it.
+
+## Design directories
+
+A design directory holds everything that belongs to one design: the RTL, the timing constraints in SDC format, optional testbenches and memory initialization files, and a manifest, `design.json`, that says what each file is and which module is the top. The format is defined in [`openspec/specs/design-directory/spec.md`](openspec/specs/design-directory/spec.md) and the manifest has a JSON Schema in [`design.schema.json`](openspec/specs/design-directory/design.schema.json).
+
+```
+<design_name>/
+  rtl/                 design files, with include/ and mem_init/ as needed
+  constraints/         SDC constraints
+  tb/                  testbenches (optional)
+  docs/CONTEXT.md      notes about the design and how to verify it
+  README.md            where the design comes from
+  design.json          manifest
+  CHECKSUMS.sha256     SHA-256 of every file
+  LICENSE              license text of the original source, when copied
+```
+
+A design that was copied from another project keeps its source files unchanged. Its manifest records the upstream URL and revision (`origin`) and its license, and its `LICENSE` file is the upstream one. Check the license of each design before you use it: licenses differ between designs.
+
+## Checking a design
+
+`check_design.py` needs only Python 3.8 or later:
+
+```
+python3 openspec/specs/design-directory/check_design.py <suite>/<design>
+```
+
+It prints one line per problem and exits with 1 when there is an error. To check every design of the repository:
+
+```
+for d in */*/; do python3 openspec/specs/design-directory/check_design.py "$d" || echo "FAILED: $d"; done
+```
+
+## Suites
+
+Suites are added one at a time; each suite is a top-level directory of design directories.
