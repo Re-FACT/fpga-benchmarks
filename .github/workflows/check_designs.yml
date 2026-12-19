@@ -1,0 +1,43 @@
+name: Check designs
+
+# Every design directory must pass the checker of the design-directory specification.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check_designs:
+    name: Check design directories
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check every design directory
+        shell: bash
+        run: |
+          checker=openspec/specs/design-directory/check_design.py
+          status=0
+          count=0
+          # A design directory is any directory that has a design.json
+          while IFS= read -r manifest; do
+            dir=$(dirname "$manifest")
+            count=$((count + 1))
+            if ! python3 "$checker" "$dir"; then
+              echo "::error title=Design check failed::$dir"
+              status=1
+            fi
+          done < <(find . -name design.json -not -path './.git/*' | sort)
+          echo "Checked $count design directories"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No design directory found"
+            status=1
+          fi
+          exit $status
