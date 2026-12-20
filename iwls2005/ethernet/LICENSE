@@ -1,0 +1,53 @@
+License of this design: the notices that the authors put in the headers of the files in rtl/ (copied). Each notice is followed by the files that carry it.
+
+Copyright (C) 2001 Authors
+
+This source file may be used and distributed without
+restriction provided that this copyright statement is not
+removed from the file and that any derivative work contains
+the original copyright notice and the associated disclaimer.
+
+This source file is free software; you can redistribute it
+and/or modify it under the terms of the GNU Lesser General
+Public License as published by the Free Software Foundation;
+either version 2.1 of the License, or (at your option) any
+later version.
+
+This source is distributed in the hope that it will be
+useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.  See the GNU Lesser General Public License for more
+details.
+
+You should have received a copy of the GNU Lesser General
+Public License along with this source; if not, download it
+from http://www.opencores.org/lgpl.shtml
+
+(rtl/eth_clockgen.v, rtl/eth_crc.v, rtl/eth_fifo.v, rtl/eth_maccontrol.v, rtl/eth_miim.v, rtl/eth_outputcontrol.v, rtl/eth_random.v, rtl/eth_receivecontrol.v, rtl/eth_rxaddrcheck.v, rtl/eth_rxcounters.v, rtl/eth_rxethmac.v, rtl/eth_rxstatem.v, rtl/eth_shiftreg.v, rtl/eth_transmitcontrol.v, rtl/eth_txcounters.v, rtl/eth_txethmac.v, rtl/eth_txstatem.v, rtl/timescale.v)
+
+Copyright (C) 2001, 2002 Authors
+
+This source file may be used and distributed without
+restriction provided that this copyright statement is not
+removed from the file and that any derivative work contains
+the original copyright notice and the associated disclaimer.
+
+This source file is free software; you can redistribute it
+and/or modify it under the terms of the GNU Lesser General
+Public License as published by the Free Software Foundation;
+either version 2.1 of the License, or (at your option) any
+later version.
+
+This source is distributed in the hope that it will be
+useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.  See the GNU Lesser General Public License for more
+details.
+
+You should have received a copy of the GNU Lesser General
+Public License along with this source; if not, download it
+from http://www.opencores.org/lgpl.shtml
+
+(rtl/eth_defines.v, rtl/eth_macstatus.v, rtl/eth_register.v, rtl/eth_registers.v, rtl/eth_spram_256x32.v, rtl/eth_top.v, rtl/eth_wishbone.v)
+
+rtl/xilinx_dist_ram_16x32.v has no notice in the source; it is part of the same core.

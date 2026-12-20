@@ -1,0 +1,7 @@
+License of this design: the notices that the authors put in the headers of the files in rtl/ (copied). Each notice is followed by the files that carry it.
+
+c2003 Franks Development, LLC
+http://www.franks-development.com
+!This source is distributed under the terms & conditions specified at opencores.org
+
+(rtl/StepperMotorDrive.vhd)

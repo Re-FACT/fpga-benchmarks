@@ -1,0 +1,116 @@
+{
+  "format_version": "1.0",
+  "name": "aes_core_inv_cipher",
+  "version": "0.1.0",
+  "description": "AES-128 decryption core, the inverse cipher top of OpenCores aes_core",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "aes_inv_cipher_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/aes_cipher_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_inv_cipher_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_inv_sbox.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_key_expand_128.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_rcon.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_sbox.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/aes_core_inv_cipher.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "kld",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ld",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "key",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "text_in",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "text_out",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "crypto",
+    "aes",
+    "single-clock"
+  ],
+  "known_issues": [
+    "rtl/ also has the encryption top aes_cipher_top, which this top does not use; the design aes_core_cipher has the same files with that top."
+  ]
+}

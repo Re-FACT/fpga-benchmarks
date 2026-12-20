@@ -1,0 +1,151 @@
+{
+  "format_version": "1.0",
+  "name": "usb_phy",
+  "version": "0.1.0",
+  "description": "USB 1.1 transceiver (PHY) with a UTMI interface (OpenCores usb_phy)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "usb_phy",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/usb_phy.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usb_rx_phy.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usb_tx_phy.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/usb_phy.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "phy_tx_mode",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "usb_rst",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "txdp",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "txdn",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "txoe",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rxd",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rxdp",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rxdn",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "DataOut_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "TxValid_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "TxReady_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "RxValid_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "RxActive_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "RxError_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "DataIn_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "LineState_o",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "usb",
+    "single-clock"
+  ]
+}

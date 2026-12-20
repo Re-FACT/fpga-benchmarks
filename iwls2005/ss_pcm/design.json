@@ -1,0 +1,109 @@
+{
+  "format_version": "1.0",
+  "name": "ss_pcm",
+  "version": "0.1.0",
+  "description": "Single-slot PCM serial interface, slave side (OpenCores ss_pcm)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "pcm_slv_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/pcm_slv_top.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ss_pcm.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "ssel",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "pcm_clk_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pcm_sync_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pcm_din_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pcm_dout_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "din_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "dout_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "re_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "we_i",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "audio",
+    "single-clock"
+  ]
+}
