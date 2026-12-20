@@ -1,0 +1,151 @@
+{
+  "format_version": "1.0",
+  "name": "tv80",
+  "version": "0.1.0",
+  "description": "TV80, an 8-bit Z80-compatible microprocessor core, with its synchronous top tv80s",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "tv80s",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/tv80_alu.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/tv80_core.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/tv80_mcode.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/tv80_reg.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/tv80s.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/tv80.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "m1_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mreq_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "iorq_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rd_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wr_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rfsh_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "halt_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "busak_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "A",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "do",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wait_n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "int_n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "nmi_n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "busrq_n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "di",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "processor",
+    "8-bit",
+    "z80",
+    "single-clock"
+  ]
+}
