@@ -1,0 +1,216 @@
+{
+  "format_version": "1.0",
+  "name": "eth_phy_10g",
+  "version": "0.1.0",
+  "description": "10G/25G BASE-R PCS/PMA PHY with a 64-bit XGMII interface and 64b/66b coding",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-ethernet",
+    "revision": "77320a9471d19c7dd383914bc049e02d9f4f1ffb"
+  },
+  "top": "eth_phy_10g",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_rx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_rx_ber_mon.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_rx_frame_sync.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_rx_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_rx_watchdog.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_tx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_phy_10g_tx_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/lfsr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/xgmii_baser_dec_64.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/xgmii_baser_enc_64.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/eth_phy_10g.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of rx_clk, tx_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "rx_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rx_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "tx_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tx_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "xgmii_txd",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_txc",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_rxd",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_rxc",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "serdes_tx_data",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "serdes_tx_hdr",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "serdes_rx_data",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "serdes_rx_hdr",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "serdes_rx_bitslip",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "serdes_rx_reset_req",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_bad_block",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_error_count",
+      "direction": "out",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "rx_bad_block",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_sequence_error",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_block_lock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_high_ber",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_status",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cfg_tx_prbs31_enable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cfg_rx_prbs31_enable",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-ethernet",
+    "ethernet",
+    "phy",
+    "10g",
+    "pcs",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "Yosys 0.62 did not finish elaborating this design within 5 minutes when this directory was made: lfsr.v computes its masks with constant functions that are slow to evaluate. Icarus Verilog and Verilator read it at once.",
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "format_version": "1.0",
+  "name": "axi_vfifo",
+  "version": "0.1.0",
+  "description": "AXI4-Stream virtual FIFO that buffers in external memory through AXI4",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-axi",
+    "revision": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53"
+  },
+  "top": "axi_vfifo",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo_dec.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo_enc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo_raw.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo_raw_rd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_vfifo_raw_wr.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/axi_vfifo.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk, s_axis_clk, m_axis_clk, m_axi_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "s_axis_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "s_axis_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "s_axis_rst_out",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tdata",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tkeep",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tdest",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_tuser",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "m_axis_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "m_axis_rst_out",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tdata",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tkeep",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tdest",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tuser",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "m_axi_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "m_axi_awid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awaddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_araddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cfg_fifo_base_addr",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "cfg_fifo_size_mask",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "cfg_enable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cfg_reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "sts_fifo_occupancy",
+      "direction": "out",
+      "width": 17,
+      "function": "data"
+    },
+    {
+      "name": "sts_fifo_empty",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sts_fifo_full",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sts_reset",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sts_active",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sts_hdr_parity_err",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-axi",
+    "axi",
+    "fifo",
+    "axi-stream",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "Yosys rejects the $error calls in the parameter checks of axi_vfifo_dec.v (initial block), also with read_verilog -sv; Icarus Verilog and Verilator read it.",
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}

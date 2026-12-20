@@ -1,0 +1,310 @@
+{
+  "format_version": "1.0",
+  "name": "axi_cdma",
+  "version": "0.1.0",
+  "description": "AXI4 central DMA for memory-to-memory copies",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-axi",
+    "revision": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53"
+  },
+  "top": "axi_cdma",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/axi_cdma.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/axi_cdma.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "s_axis_desc_read_addr",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_desc_write_addr",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_desc_len",
+      "direction": "in",
+      "width": 20,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_desc_tag",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_desc_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_desc_ready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_desc_status_tag",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_desc_status_error",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_desc_status_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awaddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_araddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "enable",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-axi",
+    "axi",
+    "dma",
+    "single-clock"
+  ],
+  "known_issues": [
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}
