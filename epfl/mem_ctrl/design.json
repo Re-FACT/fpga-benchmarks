@@ -1,0 +1,45 @@
+{
+  "format_version": "1.0",
+  "name": "mem_ctrl",
+  "version": "0.1.0",
+  "description": "EPFL combinational benchmark mem_ctrl: memory controller, 1204 inputs, 1231 outputs",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lsils/benchmarks",
+    "revision": "82d8cc6910419298e713a46644ed59fd3df53038"
+  },
+  "top": "mem_ctrl",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/mem_ctrl.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/mem_ctrl.blif"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/mem_ctrl.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "tags": [
+    "epfl",
+    "combinational",
+    "random-control"
+  ]
+}

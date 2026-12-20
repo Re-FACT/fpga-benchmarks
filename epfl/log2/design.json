@@ -1,0 +1,45 @@
+{
+  "format_version": "1.0",
+  "name": "log2",
+  "version": "0.1.0",
+  "description": "EPFL combinational benchmark log2: base-2 logarithm, 32 inputs, 32 outputs",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lsils/benchmarks",
+    "revision": "82d8cc6910419298e713a46644ed59fd3df53038"
+  },
+  "top": "top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/log2.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/log2.blif"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/log2.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "tags": [
+    "epfl",
+    "combinational",
+    "arithmetic"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "1.0",
+  "name": "arbiter",
+  "version": "0.1.0",
+  "description": "EPFL combinational benchmark arbiter: round-robin arbiter, 256 inputs, 129 outputs",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lsils/benchmarks",
+    "revision": "82d8cc6910419298e713a46644ed59fd3df53038"
+  },
+  "top": "top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/arbiter.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/arbiter.blif"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/arbiter.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "tags": [
+    "epfl",
+    "combinational",
+    "random-control"
+  ]
+}
