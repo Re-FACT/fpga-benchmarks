@@ -1,0 +1,1279 @@
+{
+  "format_version": "1.0",
+  "name": "elliptic",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit elliptic (elliptic wave filter): sequential, 132 inputs, 114 outputs, 1122 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "elliptic",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/elliptic.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/elliptic.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/elliptic.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/elliptic.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tin_psv39_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "preset_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv13_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "preset",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv39_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv33_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv26_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv2_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pinp_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv38_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_psv18_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "psv39_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pover_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdn",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv13_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv39_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv33_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv26_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv2_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv38_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "psv18_1_1_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ],
+  "known_issues": [
+    "The BLIF netlist has the port pclk, which nothing uses and which the Verilog does not have: OpenFPGA removed dangling ports from the Verilog only."
+  ]
+}

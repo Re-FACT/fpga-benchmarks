@@ -1,0 +1,2379 @@
+{
+  "format_version": "1.0",
+  "name": "clma",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit clma: sequential, 383 inputs, 82 outputs, 33 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "clma",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/clma.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/clma.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/clma.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/clma.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "Pi416",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi415",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi414",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi413",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi412",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi411",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi410",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi409",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi408",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi407",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi406",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi405",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi404",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi403",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi402",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi401",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi400",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi399",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi398",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi397",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi396",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi395",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi394",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi393",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi392",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi391",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi390",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi389",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi388",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi387",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi386",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi385",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi384",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi383",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi382",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi381",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi380",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi379",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi378",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi377",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi376",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi375",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi374",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi373",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi372",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi371",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi370",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi369",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi368",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi367",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi366",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi365",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi364",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi363",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi362",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi361",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi360",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi359",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi358",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi357",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi356",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi355",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi354",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi353",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi352",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi351",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi350",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi349",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi348",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi347",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi346",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi345",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi344",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi343",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi342",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi341",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi340",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi339",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi338",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi337",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi336",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi335",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi334",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi333",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi332",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi331",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi330",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi329",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi328",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi327",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi326",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi325",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi324",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi323",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi322",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi321",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi320",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi319",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi318",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi317",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi316",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi315",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi314",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi313",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi312",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi311",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi310",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi309",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi308",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi307",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi306",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi305",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi304",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi303",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi302",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi301",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi300",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi299",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi298",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi297",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi296",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi295",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi294",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi293",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi292",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi291",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi290",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi289",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi288",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi287",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi286",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi285",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi284",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi283",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi282",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi281",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi280",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi279",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi278",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi277",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi276",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi275",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi274",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi273",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi272",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi271",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi270",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi269",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi268",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi267",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi266",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi265",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi264",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi263",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi262",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi261",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi260",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi259",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi258",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi257",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi256",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi255",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi254",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi253",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi252",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi251",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi250",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi249",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi248",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi247",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi246",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi245",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi244",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi243",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi242",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi241",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi240",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi239",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi238",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi237",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi236",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi235",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi234",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi233",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi232",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi231",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi230",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi229",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi228",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi227",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi226",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi225",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi224",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi223",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi222",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi221",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi220",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi219",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi218",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi217",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi216",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi215",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi214",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi213",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi212",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi211",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi210",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi209",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi208",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi207",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi206",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi205",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi204",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi203",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi202",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi201",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi200",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi199",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi198",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi197",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi196",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi195",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi194",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi193",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi192",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi191",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi190",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi189",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi188",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi187",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi186",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi185",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi184",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi183",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi182",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi181",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi180",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi179",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi178",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi177",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi176",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi175",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi174",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi173",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi172",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi171",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi170",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi169",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi168",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi167",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi166",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi165",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi164",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi163",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi162",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi161",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi160",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi159",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi158",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi157",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi156",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi155",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi154",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi153",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi152",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi151",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi150",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi149",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi148",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi147",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi146",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi145",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi144",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi143",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi142",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi141",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi140",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi139",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi138",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi137",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi136",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi135",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi134",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi133",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi132",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi131",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi130",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi129",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi128",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi127",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi126",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi125",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi124",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi123",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi122",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi121",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi120",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi119",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi118",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi117",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi116",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi115",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi114",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi113",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi112",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi111",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi110",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi109",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi108",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi107",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi106",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi105",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi104",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi103",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi102",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi101",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi100",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi99",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi98",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi97",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi96",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi95",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi94",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi93",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi92",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi91",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi90",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi89",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi88",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi87",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi86",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi85",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi84",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi83",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi82",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi81",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi80",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi79",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi78",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi77",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi76",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi75",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi74",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi73",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi72",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi71",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi70",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi69",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi68",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi67",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi66",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi65",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi64",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi63",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi62",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi61",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi60",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi59",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi58",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi57",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi56",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi55",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi54",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi53",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi52",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi51",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi50",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi49",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi28",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi27",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi26",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi25",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi24",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi23",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi22",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi21",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi20",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi19",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi18",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi17",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi16",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pi15",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxir_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxir_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxig_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxig_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxcl_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmxcl_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_35",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_34",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_33",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_32",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_31",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_30",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_29",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_28",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_27",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_26",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_25",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_24",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_23",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_22",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_21",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_20",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_19",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_18",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_17",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_16",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_15",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_14",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_13",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_12",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_11",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_10",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_9",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_8",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_7",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_6",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_5",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_4",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_3",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx1ad_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_35",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_34",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_33",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_32",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_31",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_30",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_29",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_28",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_27",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_26",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_25",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_24",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_23",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_22",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_21",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_20",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_19",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_18",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_17",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_16",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_15",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_14",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_13",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_12",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_11",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_10",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_9",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_8",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_7",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_6",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_5",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_4",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_3",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmx0ad_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmnxcp_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmnxcp_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmndst1p0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "P__cmndst0p0",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ],
+  "known_issues": [
+    "OpenFPGA's mcnc_big20 task notes that VPR removes buffers that are in the activity file and creates a new net, then stops because the new net is not in the activity file."
+  ]
+}

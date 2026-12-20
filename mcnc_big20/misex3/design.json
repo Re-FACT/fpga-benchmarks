@@ -1,0 +1,190 @@
+{
+  "format_version": "1.0",
+  "name": "misex3",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit misex3: combinational, 14 inputs, 14 outputs",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "misex3",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/misex3.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/misex3.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/misex3.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/misex3.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "ports": [
+    {
+      "name": "a",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "c",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "d",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "e",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "f",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "g",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "h",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "j",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "k",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "l",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "r2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "t2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "u2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "n2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "p2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "q2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "h2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "j2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "k2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "l2",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "combinational"
+  ]
+}

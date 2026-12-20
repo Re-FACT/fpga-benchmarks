@@ -1,0 +1,206 @@
+{
+  "format_version": "1.0",
+  "name": "diffeq",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit diffeq (differential equation solver): sequential, 28 inputs, 3 outputs, 305 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "diffeq",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/diffeq.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/diffeq.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/diffeq.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/diffeq.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "PRESET",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pdxport_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Paport_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Preset_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pready_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PDN",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pnext_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pover_0_0_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ]
+}
