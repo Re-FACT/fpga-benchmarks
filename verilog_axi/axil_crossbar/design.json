@@ -1,0 +1,315 @@
+{
+  "format_version": "1.0",
+  "name": "axil_crossbar",
+  "version": "0.1.0",
+  "description": "AXI4-Lite crossbar, 4 masters by 4 slaves, 32-bit data and address",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-axi",
+    "revision": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53"
+  },
+  "top": "axil_crossbar",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/arbiter.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_crossbar.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_crossbar_addr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_crossbar_rd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_crossbar_wr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_register_rd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axil_register_wr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/priority_encoder.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/axil_crossbar.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "s_axil_awaddr",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_awprot",
+      "direction": "in",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_awvalid",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_awready",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_wdata",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_wstrb",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_wvalid",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_wready",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_bresp",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_bvalid",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_bready",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_araddr",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_arprot",
+      "direction": "in",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_arvalid",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_arready",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_rdata",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_rresp",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_rvalid",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axil_rready",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_awaddr",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_awprot",
+      "direction": "out",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_awvalid",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_awready",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_wdata",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_wstrb",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_wvalid",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_wready",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_bresp",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_bvalid",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_bready",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_araddr",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_arprot",
+      "direction": "out",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_arvalid",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_arready",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_rdata",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_rresp",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_rvalid",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axil_rready",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-axi",
+    "axi-lite",
+    "interconnect",
+    "crossbar",
+    "single-clock"
+  ],
+  "known_issues": [
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}
