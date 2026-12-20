@@ -1,0 +1,5 @@
+The files of this design carry no license notice.
+
+s298 is a circuit of the MCNC benchmark set (Microelectronics Center of North Carolina), copied from the OpenFPGA repository (https://github.com/lnis-uofu/OpenFPGA). OpenFPGA's own license, MIT, is for the OpenFPGA project; the repository gives no terms for the benchmark circuits that it redistributes.
+
+Find the terms of the original set before you use this design outside an evaluation.
