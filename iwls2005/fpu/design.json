@@ -1,0 +1,145 @@
+{
+  "format_version": "1.0",
+  "name": "fpu",
+  "version": "0.1.0",
+  "description": "Single-precision IEEE 754 floating-point unit: add, subtract, multiply, divide (OpenCores fpu)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "fpu",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/except.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/fpu.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/post_norm.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/pre_norm.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/pre_norm_fmul.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/primitives.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/fpu.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rmode",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "fpu_op",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "opa",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "opb",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "out",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "inf",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "snan",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "qnan",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ine",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "overflow",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "underflow",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "zero",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "div_by_zero",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "arithmetic",
+    "floating-point",
+    "single-clock"
+  ],
+  "known_issues": [
+    "post_norm.v has debug code between synopsys translate_off and translate_on that names the hierarchy of the upstream testbench (test.u0); tools that skip those regions, such as Yosys, read the design, and Icarus Verilog does not.",
+    "OpenFPGA leaves this design out of its IWLS 2005 task: with Yosys 0.22, ABC did not finish on it, which OpenFPGA puts down to its many combinational loops.",
+    "The RTL did not compile with Icarus Verilog when this directory was made (Yosys reads it); see docs/CONTEXT.md."
+  ]
+}

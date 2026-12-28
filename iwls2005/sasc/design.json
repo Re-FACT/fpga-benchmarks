@@ -1,0 +1,134 @@
+{
+  "format_version": "1.0",
+  "name": "sasc",
+  "version": "0.1.0",
+  "description": "Simple asynchronous serial controller (UART) with 4-entry FIFOs (OpenCores sasc)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "sasc_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/sasc_brg.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sasc_fifo4.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sasc_top.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/sasc.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "rxd_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "txd_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cts_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rts_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sio_ce",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sio_ce_x4",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "din_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "dout_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "re_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "full_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "empty_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "uart",
+    "single-clock"
+  ],
+  "known_issues": [
+    "sasc_top takes its baud-rate enables as inputs; sasc_brg.v, the baud-rate generator, is in rtl/ but not instantiated."
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "format_version": "1.0",
+  "name": "ac97_ctrl",
+  "version": "0.1.0",
+  "description": "WISHBONE AC'97 audio codec controller with DMA request outputs (OpenCores ac97_ctrl)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "ac97_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_cra.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_dma_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_dma_req.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_fifo_ctrl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_in_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_int.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_out_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_prc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_rst.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_sin.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_soc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_sout.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ac97_wb_if.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/ac97_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ac97_ctrl.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i, bit_clk_pad_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "wb_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "int_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dma_req_o",
+      "direction": "out",
+      "width": 9,
+      "function": "data"
+    },
+    {
+      "name": "dma_ack_i",
+      "direction": "in",
+      "width": 9,
+      "function": "data"
+    },
+    {
+      "name": "suspended_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bit_clk_pad_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "sync_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sdata_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sdata_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ac97_reset_pad_o_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "audio",
+    "wishbone",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "OpenFPGA leaves this design out of its IWLS 2005 task, with the note that it requires falling-edge latches."
+  ]
+}

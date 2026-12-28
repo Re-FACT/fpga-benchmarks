@@ -1,0 +1,75 @@
+{
+  "format_version": "1.0",
+  "name": "steppermotordrive",
+  "version": "0.1.0",
+  "description": "Stepper motor driver with a clock divider and holding control, in VHDL (OpenCores)",
+  "license": "LicenseRef-opencores-terms",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "StepperMotorPorts",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/StepperMotorDrive.vhd"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/steppermotordrive.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "StepDrive",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "Direction",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "StepEnable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ProvideStaticHolding",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "vhdl",
+    "motor-control",
+    "single-clock"
+  ],
+  "known_issues": [
+    "The source is VHDL and uses the Synopsys packages STD_LOGIC_ARITH and STD_LOGIC_UNSIGNED; GHDL needs -fsynopsys, and -fexplicit for the comparisons that they make ambiguous.",
+    "OpenFPGA leaves this design out of its IWLS 2005 task because Yosys reads VHDL only with a plugin (GHDL or Verific)."
+  ]
+}

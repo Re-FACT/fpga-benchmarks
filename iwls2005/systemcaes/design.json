@@ -1,0 +1,118 @@
+{
+  "format_version": "1.0",
+  "name": "systemcaes",
+  "version": "0.1.0",
+  "description": "AES-128 core, translated to Verilog from a SystemC model (OpenCores systemcaes)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "aes",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/aes.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/byte_mixcolum.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/keysched.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mixcolum.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/subbytes.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/word_mixcolum.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/systemcaes.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "load_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "decrypt_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "data_i",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "key_i",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "ready_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_o",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "crypto",
+    "aes",
+    "single-clock"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "format_version": "1.0",
+  "name": "spi",
+  "version": "0.1.0",
+  "description": "SPI master controller with WISHBONE interface (OpenCores spi)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "spi_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/spi_clgen.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_shift.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_top.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/spi_defines.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/spi.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high",
+      "async": true
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_int_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ss_pad_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "sclk_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mosi_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "miso_pad_i",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "wishbone",
+    "spi",
+    "single-clock"
+  ]
+}
