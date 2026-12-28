@@ -1,0 +1,292 @@
+{
+  "format_version": "1.0",
+  "name": "vga_lcd",
+  "version": "0.1.0",
+  "description": "Enhanced VGA/LCD controller with WISHBONE master and slave interfaces (OpenCores vga_lcd)",
+  "license": "LicenseRef-opencores-unrestricted AND LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "vga_enh_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/generic_dpram.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/generic_spram.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_clkgen.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_colproc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_csm_pb.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_cur_cregs.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_curproc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_enh_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_fifo_dc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_pgen.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_tgen.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_vtim.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_wb_master.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/vga_wb_slave.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/vga_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/vga_lcd.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i, clk_p_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "wb_inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbs_adr_i",
+      "direction": "in",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "wbs_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wbs_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wbs_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wbs_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wbs_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wbs_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wbs_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbs_rty_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbs_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbm_adr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wbm_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wbm_cti_o",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "wbm_bte_o",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "wbm_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wbm_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbm_stb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbm_cyc_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wbm_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wbm_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "clk_p_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "clk_p_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "hsync_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "vsync_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "csync_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "blank_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "r_pad_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "g_pad_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "b_pad_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "video",
+    "wishbone",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "The hardware cursor modules vga_curproc and vga_cur_cregs are used only when VGA_HWC0 or VGA_HWC1 is defined; vga_defines.v leaves both off."
+  ]
+}

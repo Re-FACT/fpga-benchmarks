@@ -1,0 +1,129 @@
+{
+  "format_version": "1.0",
+  "name": "des_perf_opt",
+  "version": "0.1.0",
+  "description": "DES core, performance-optimized version with a 16-stage pipeline that takes one block per cycle (OpenCores des)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "des",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/crp.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/des.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/des3.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/key_sel.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/key_sel3.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox1.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox2.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox3.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox4.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox5.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox6.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox7.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sbox8.v"
+    },
+    {
+      "type": "doc",
+      "path": "docs/README.txt"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/des_perf_opt.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "desOut",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "desIn",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "key",
+      "direction": "in",
+      "width": 56,
+      "function": "data"
+    },
+    {
+      "name": "decrypt",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "crypto",
+    "des",
+    "pipelined",
+    "single-clock"
+  ],
+  "known_issues": [
+    "rtl/ also has the triple-DES top des3 and key_sel3, which the top des does not use."
+  ]
+}
