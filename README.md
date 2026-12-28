@@ -2,6 +2,14 @@
 
 Benchmark designs for evaluating FPGA and eFPGA architectures and CAD flows. The designs do not depend on a device, a vendor or a tool: every design is one directory in the format defined by the design-directory specification, so any flow can read it and any tool can check it.
 
+## Dashboard
+
+The designs can be searched and filtered on the [dashboard](https://re-fact.github.io/fpga-benchmarks/). It is built from the `design.json` files on every push to `main`. To build it locally:
+
+```
+python3 dashboard/build.py _site
+```
+
 ## Design directories
 
 A design directory holds everything that belongs to one design: the RTL, the timing constraints in SDC format, optional testbenches and memory initialization files, and a manifest, `design.json`, that says what each file is and which module is the top. The format is defined in [`openspec/specs/design-directory/spec.md`](openspec/specs/design-directory/spec.md) and the manifest has a JSON Schema in [`design.schema.json`](openspec/specs/design-directory/design.schema.json).

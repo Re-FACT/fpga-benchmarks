@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPGA benchmarks</title>
+<style>
+:root { --bg: #fff; --fg: #1a1d21; --muted: #626a73; --line: #dfe3e8; --soft: #f4f6f8; --accent: #0b62c4; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171a; --fg: #e6e9ec; --muted: #9aa3ad; --line: #2c3238; --soft: #1d2126; --accent: #6cb0ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+a { color: var(--accent); }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; align-items: center; }
+input[type=search], select, button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+input[type=search] { flex: 1 1 260px; }
+button { cursor: pointer; }
+label { display: flex; gap: 6px; align-items: center; }
+.table { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th button { border: 0; padding: 0; background: none; font-weight: 600; white-space: nowrap; }
+th[aria-sort=ascending] button::after { content: " \2191"; }
+th[aria-sort=descending] button::after { content: " \2193"; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+tr.design:hover { background: var(--soft); }
+.name { border: 0; padding: 0; background: none; font-weight: 600; text-align: left; }
+.tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 2px 4px 0 0; font-size: 12px; background: none; }
+tr.detail td { background: var(--soft); }
+tr.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+tr.detail dt { color: var(--muted); }
+tr.detail dd { margin: 0; overflow-wrap: anywhere; }
+tr.detail ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FPGA benchmarks</h1>
+  <p class="muted">Benchmark designs for evaluating FPGA and eFPGA architectures and CAD flows. <a id="repo" href="#">Repository</a></p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search name, description, top module or tag" aria-label="Search">
+    <select id="suite" aria-label="Suite"></select>
+    <select id="language" aria-label="Language"></select>
+    <select id="license" aria-label="License"></select>
+    <select id="tag" aria-label="Tag"></select>
+    <label><input id="testbench" type="checkbox"> Has testbench</label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p id="count" class="muted" aria-live="polite"></p>
+  <div class="table">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const COLUMNS = [
+  {key: "name", label: "Design"},
+  {key: "suite", label: "Suite"},
+  {key: "languages", label: "Language"},
+  {key: "lines", label: "RTL lines", number: true},
+  {key: "clocks", label: "Clocks", number: true},
+  {key: "license", label: "License"},
+  {key: "tags", label: "Tags"},
+];
+const SELECTS = {suite: "All suites", language: "All languages", license: "All licenses", tag: "All tags"};
+const VALUES = {suite: d => [d.suite], language: d => d.languages, license: d => [d.license], tag: d => d.tags};
+const $ = id => document.getElementById(id);
+const open = new Set();
+let sort = {key: "name", down: false};
+
+function element(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function link(href, text) {
+  // Manifests are free text: link only web addresses.
+  return /^https?:\/\//.test(href) ? element("a", {href}, text) : document.createTextNode(text);
+}
+
+function matches(design) {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const text = [design.name, design.suite, design.description, design.top, ...design.tags].join(" ").toLowerCase();
+  return words.every(word => text.includes(word))
+    && Object.keys(SELECTS).every(id => !$(id).value || VALUES[id](design).includes($(id).value))
+    && (!$("testbench").checked || design.testbench);
+}
+
+function compare(a, b) {
+  let x = a[sort.key], y = b[sort.key];
+  if (Array.isArray(x)) { x = x.join(", "); y = y.join(", "); }
+  // A missing value goes last in both directions.
+  if (x === null || y === null) return (x === null) - (y === null);
+  const order = typeof x === "number" ? x - y : x.localeCompare(y);
+  return (sort.down ? -order : order) || a.path.localeCompare(b.path);
+}
+
+function tagButton(tag) {
+  return element("button", {type: "button", className: "tag", onclick: () => { $("tag").value = tag; render(); }}, tag);
+}
+
+function detail(d) {
+  const list = element("dl", {});
+  const add = (term, value) => list.append(element("dt", {}, term), element("dd", {}, value));
+  add("Description", d.description || "-");
+  add("Top module", d.top);
+  add("Source files", String(d.files));
+  add("Testbench", d.testbench ? "yes" : "no");
+  if (d.features.length) add("Needs", d.features.join(", "));
+  add("Directory", link(`${DATA.repository}/tree/${DATA.revision}/${d.path}`, d.path));
+  if (d.origin) add("Origin", link(d.origin, d.origin));
+  if (d.revision) add("Revision", d.revision);
+  if (d.issues.length) add("Known issues", element("ul", {}, ...d.issues.map(i => element("li", {}, i))));
+  return element("tr", {className: "detail"}, element("td", {colSpan: COLUMNS.length}, list));
+}
+
+function row(d) {
+  const toggle = () => { open.has(d.path) ? open.delete(d.path) : open.add(d.path); render(); };
+  const name = element("button", {type: "button", className: "name", onclick: toggle}, d.name);
+  name.setAttribute("aria-expanded", open.has(d.path));
+  const cells = [
+    name,
+    d.suite,
+    d.languages.join(", "),
+    d.lines ? d.lines.toLocaleString("en-US") : "-",
+    d.clocks === null ? "-" : String(d.clocks),
+    d.license,
+    element("span", {}, ...d.tags.map(tagButton)),
+  ];
+  return element("tr", {className: "design"},
+    ...cells.map((c, i) => element("td", {className: COLUMNS[i].number ? "number" : ""}, c)));
+}
+
+function render() {
+  const found = DATA.designs.filter(matches).sort(compare);
+  $("rows").replaceChildren(...found.flatMap(d => open.has(d.path) ? [row(d), detail(d)] : [row(d)]));
+  $("count").textContent = `${found.length} of ${DATA.designs.length} designs`;
+  $("head").replaceChildren(...COLUMNS.map(column => {
+    const button = element("button", {type: "button", onclick: () => {
+      sort = {key: column.key, down: sort.key === column.key && !sort.down};
+      render();
+    }}, column.label);
+    const th = element("th", {className: column.number ? "number" : ""}, button);
+    if (sort.key === column.key) th.setAttribute("aria-sort", sort.down ? "descending" : "ascending");
+    return th;
+  }));
+  saveState();
+}
+
+// The filters are kept in the address, so that a view can be shared as a link.
+function saveState() {
+  const state = new URLSearchParams();
+  for (const id of ["q", ...Object.keys(SELECTS)]) if ($(id).value) state.set(id, $(id).value);
+  if ($("testbench").checked) state.set("testbench", "1");
+  try {
+    history.replaceState(null, "", state.toString() ? `#${state}` : location.pathname + location.search);
+  } catch (error) {
+    // Some embedded viewers do not allow it; the filters still work.
+  }
+}
+
+for (const [id, all] of Object.entries(SELECTS)) {
+  const values = [...new Set(DATA.designs.flatMap(VALUES[id]))].sort();
+  $(id).append(new Option(all, ""), ...values.map(v => new Option(v, v)));
+}
+const state = new URLSearchParams(location.hash.slice(1));
+for (const id of ["q", ...Object.keys(SELECTS)]) $(id).value = state.get(id) || "";
+$("testbench").checked = state.has("testbench");
+$("repo").href = DATA.repository;
+$("q").addEventListener("input", render);
+for (const id of [...Object.keys(SELECTS), "testbench"]) $(id).addEventListener("change", render);
+$("reset").addEventListener("click", () => {
+  for (const id of ["q", ...Object.keys(SELECTS)]) $(id).value = "";
+  $("testbench").checked = false;
+  render();
+});
+render();
+</script>
+</body>
+</html>
