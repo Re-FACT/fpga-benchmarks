@@ -2,13 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Set the theme before the first paint.
+(() => {
+  let theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (error) {}
+  if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FPGA benchmarks</title>
 <style>
 :root { --bg: #fff; --fg: #1a1d21; --muted: #626a73; --line: #dfe3e8; --soft: #f4f6f8; --accent: #0b62c4; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14171a; --fg: #e6e9ec; --muted: #9aa3ad; --line: #2c3238; --soft: #1d2126; --accent: #6cb0ff; }
-}
+:root { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; --bg: #14171a; --fg: #e6e9ec; --muted: #9aa3ad; --line: #2c3238; --soft: #1d2126; --accent: #6cb0ff; }
+header { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+details { position: relative; }
+summary { border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.menu { position: absolute; z-index: 1; top: calc(100% + 4px); left: 0; min-width: 220px; max-height: 320px; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); }
+.menu label { padding: 2px 0; white-space: nowrap; }
+.menu .mode { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 4px; }
+.tag { cursor: pointer; }
+.tag[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
 main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
@@ -40,14 +56,25 @@ tr.detail ul { margin: 0; padding-left: 18px; }
 </head>
 <body>
 <main>
-  <h1>FPGA benchmarks</h1>
-  <p class="muted">Benchmark designs for evaluating FPGA and eFPGA architectures and CAD flows. <a id="repo" href="#">Repository</a></p>
+  <header>
+    <div>
+      <h1>FPGA benchmarks</h1>
+      <p class="muted">Benchmark designs for evaluating FPGA and eFPGA architectures and CAD flows. <a id="repo" href="#">Repository</a></p>
+    </div>
+    <button id="theme" type="button"></button>
+  </header>
   <div class="filters">
     <input id="q" type="search" placeholder="Search name, description, top module or tag" aria-label="Search">
     <select id="suite" aria-label="Suite"></select>
     <select id="language" aria-label="Language"></select>
     <select id="license" aria-label="License"></select>
-    <select id="tag" aria-label="Tag"></select>
+    <details id="tags">
+      <summary id="tags-summary"></summary>
+      <div class="menu">
+        <label class="mode"><input id="alltags" type="checkbox"> Require all selected</label>
+        <div id="taglist"></div>
+      </div>
+    </details>
     <label><input id="testbench" type="checkbox"> Has testbench</label>
     <button id="reset" type="button">Reset</button>
   </div>
@@ -71,10 +98,11 @@ const COLUMNS = [
   {key: "license", label: "License"},
   {key: "tags", label: "Tags"},
 ];
-const SELECTS = {suite: "All suites", language: "All languages", license: "All licenses", tag: "All tags"};
-const VALUES = {suite: d => [d.suite], language: d => d.languages, license: d => [d.license], tag: d => d.tags};
+const SELECTS = {suite: "All suites", language: "All languages", license: "All licenses"};
+const VALUES = {suite: d => [d.suite], language: d => d.languages, license: d => [d.license]};
 const $ = id => document.getElementById(id);
 const open = new Set();
+const picked = new Set();
 let sort = {key: "name", down: false};
 
 function element(tag, props, ...children) {
@@ -93,7 +121,14 @@ function matches(design) {
   const text = [design.name, design.suite, design.description, design.top, ...design.tags].join(" ").toLowerCase();
   return words.every(word => text.includes(word))
     && Object.keys(SELECTS).every(id => !$(id).value || VALUES[id](design).includes($(id).value))
+    && matchesTags(design)
     && (!$("testbench").checked || design.testbench);
+}
+
+function matchesTags(design) {
+  if (!picked.size) return true;
+  const has = tag => design.tags.includes(tag);
+  return $("alltags").checked ? [...picked].every(has) : [...picked].some(has);
 }
 
 function compare(a, b) {
@@ -106,7 +141,14 @@ function compare(a, b) {
 }
 
 function tagButton(tag) {
-  return element("button", {type: "button", className: "tag", onclick: () => { $("tag").value = tag; render(); }}, tag);
+  const button = element("button", {type: "button", className: "tag", onclick: () => toggleTag(tag)}, tag);
+  button.setAttribute("aria-pressed", picked.has(tag));
+  return button;
+}
+
+function toggleTag(tag) {
+  picked.has(tag) ? picked.delete(tag) : picked.add(tag);
+  render();
 }
 
 function detail(d) {
@@ -142,6 +184,8 @@ function row(d) {
 }
 
 function render() {
+  for (const box of boxes) box.checked = picked.has(box.value);
+  $("tags-summary").textContent = picked.size === 0 ? "All tags" : picked.size === 1 ? [...picked][0] : `${picked.size} tags`;
   const found = DATA.designs.filter(matches).sort(compare);
   $("rows").replaceChildren(...found.flatMap(d => open.has(d.path) ? [row(d), detail(d)] : [row(d)]));
   $("count").textContent = `${found.length} of ${DATA.designs.length} designs`;
@@ -161,6 +205,8 @@ function render() {
 function saveState() {
   const state = new URLSearchParams();
   for (const id of ["q", ...Object.keys(SELECTS)]) if ($(id).value) state.set(id, $(id).value);
+  for (const tag of picked) state.append("tag", tag);
+  if ($("alltags").checked) state.set("alltags", "1");
   if ($("testbench").checked) state.set("testbench", "1");
   try {
     history.replaceState(null, "", state.toString() ? `#${state}` : location.pathname + location.search);
@@ -173,17 +219,43 @@ for (const [id, all] of Object.entries(SELECTS)) {
   const values = [...new Set(DATA.designs.flatMap(VALUES[id]))].sort();
   $(id).append(new Option(all, ""), ...values.map(v => new Option(v, v)));
 }
+const boxes = [...new Set(DATA.designs.flatMap(d => d.tags))].sort().map(tag => {
+  const box = element("input", {type: "checkbox", value: tag, onchange: () => toggleTag(tag)});
+  $("taglist").append(element("label", {}, box, tag));
+  return box;
+});
 const state = new URLSearchParams(location.hash.slice(1));
 for (const id of ["q", ...Object.keys(SELECTS)]) $(id).value = state.get(id) || "";
+for (const tag of state.getAll("tag")) if (boxes.some(box => box.value === tag)) picked.add(tag);
+$("alltags").checked = state.has("alltags");
 $("testbench").checked = state.has("testbench");
 $("repo").href = DATA.repository;
 $("q").addEventListener("input", render);
-for (const id of [...Object.keys(SELECTS), "testbench"]) $(id).addEventListener("change", render);
+for (const id of [...Object.keys(SELECTS), "alltags", "testbench"]) $(id).addEventListener("change", render);
 $("reset").addEventListener("click", () => {
   for (const id of ["q", ...Object.keys(SELECTS)]) $(id).value = "";
+  picked.clear();
+  $("alltags").checked = false;
   $("testbench").checked = false;
   render();
 });
+
+// Close the tag menu on a click outside it, or on Escape.
+document.addEventListener("click", event => {
+  if ($("tags").open && event.target.isConnected && !$("tags").contains(event.target)) $("tags").open = false;
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") $("tags").open = false; });
+
+function showTheme() {
+  $("theme").textContent = document.documentElement.dataset.theme === "dark" ? "Light theme" : "Dark theme";
+}
+$("theme").addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch (error) {}
+  showTheme();
+});
+showTheme();
 render();
 </script>
 </body>
