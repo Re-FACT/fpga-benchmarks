@@ -51,3 +51,4 @@ Suites are added one at a time; each suite is a top-level directory of design di
 - [`koios_benchmarks/`](koios_benchmarks): the 31 Koios deep-learning benchmarks, copied from the Verilog-to-Routing project.
 - [`crypto/`](crypto): cryptographic cores: aes, sha256, chacha, modexp (copied from Secworks) and speck, present, keccak, ascon (written for this repository, with known-answer testbenches).
 - [`iwls2005/`](iwls2005): 22 designs of the IWLS 2005 benchmark set (OpenCores cores), copied from the OpenFPGA repository; aes_core and des each give two designs, one per top. The PCI bridge is not in it yet: it has more RTL files than the specification allows.
+- [`mcnc_big20/`](mcnc_big20): the 20 large MCNC circuits that OpenFPGA uses, each as Verilog, as a BLIF netlist and with its switching activity, copied from the OpenFPGA repository.

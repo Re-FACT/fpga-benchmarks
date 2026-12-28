@@ -1,0 +1,1764 @@
+{
+  "format_version": "1.0",
+  "name": "s38584",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit s38584 (ISCAS-89 sequential circuit s38584): sequential, 39 inputs, 304 outputs, 1259 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "s38584",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/s38584.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/s38584.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/s38584.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/s38584.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "Pg6753",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6751",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6750",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6749",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6748",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6747",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6746",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6745",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg6744",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg135",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg134",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg127",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg126",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg125",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg124",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg120",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg116",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg115",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg114",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg113",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg100",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg99",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg92",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg91",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg90",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg84",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg73",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg72",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg64",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg57",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg56",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg54",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg53",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg44",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg36",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg35",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg5",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Pg34972",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34956",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34927",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34925",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34923",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34921",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34919",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34917",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34915",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34913",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34839",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34788",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34597",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34437",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34436",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34435",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34425",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34383",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34240",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34239",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34238",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34237",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34236",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34235",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34234",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34233",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34232",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34221",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg34201",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33959",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33950",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33949",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33948",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33947",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33946",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33945",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33935",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33894",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33874",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33659",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33636",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33533",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33435",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg33079",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg32975",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg32454",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg32429",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg32185",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31863",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31862",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31861",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31860",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31793",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31665",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31656",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg31521",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg30332",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg30331",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg30330",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg30329",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg30327",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29221",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29220",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29219",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29218",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29217",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29216",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29215",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29214",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29213",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29212",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29211",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg29210",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg28753",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg28042",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg28041",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg28030",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg27831",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg26877",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg26876",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg26875",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg26801",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25590",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25589",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25588",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25587",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25586",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25585",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25584",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25583",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25582",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25259",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25219",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25167",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg25114",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24185",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24184",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24183",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24182",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24181",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24180",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24179",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24178",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24177",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24176",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24175",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24174",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24173",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24172",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24171",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24170",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24169",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24168",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24167",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24166",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24165",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24164",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24163",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24162",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24161",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg24151",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23759",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23683",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23652",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23612",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23190",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg23002",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21727",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21698",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21292",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21270",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21245",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg21176",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20901",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20899",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20763",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20654",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20652",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20557",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg20049",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg19357",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg19334",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18881",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18101",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18100",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18099",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18098",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18097",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18096",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18095",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18094",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg18092",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17871",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17845",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17819",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17813",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17787",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17778",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17764",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17760",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17743",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17739",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17722",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17715",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17711",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17688",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17685",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17678",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17674",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17649",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17646",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17639",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17607",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17604",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17580",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17577",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17519",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17423",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17404",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17400",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17320",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17316",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg17291",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16955",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16924",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16874",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16775",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16748",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16744",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16722",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16718",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16693",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16686",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16659",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16656",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16627",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16624",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg16603",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14828",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14779",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14749",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14738",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14705",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14694",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14673",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14662",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14635",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14597",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14518",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14451",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14421",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14217",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14201",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14189",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14167",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14147",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14125",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg14096",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13966",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13926",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13906",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13895",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13881",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13865",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13272",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13259",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13099",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13085",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13068",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13049",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg13039",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12923",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12919",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12833",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12832",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12470",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12422",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12368",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12350",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12300",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12238",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg12184",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11770",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11678",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11447",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11418",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11388",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg11349",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg10527",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg10500",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg10306",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg10122",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9817",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9743",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9741",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9682",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9680",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9617",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9615",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9555",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9553",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9497",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9251",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9048",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg9019",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8920",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8919",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8918",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8917",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8916",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8915",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8870",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8839",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8789",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8788",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8787",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8786",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8785",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8784",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8783",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8719",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8475",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8416",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8403",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8398",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8358",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8353",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8344",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8342",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8291",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8283",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8279",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8277",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8235",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8215",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8178",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg8132",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7946",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7916",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7540",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7260",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7257",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7245",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Pg7243",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ],
+  "known_issues": [
+    "The BLIF netlist has the port Pg6752, which nothing uses and which the Verilog does not have: OpenFPGA removed dangling ports from the Verilog only."
+  ]
+}

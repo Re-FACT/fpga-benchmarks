@@ -1,0 +1,255 @@
+{
+  "format_version": "1.0",
+  "name": "apex2",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit apex2: combinational, 38 inputs, 3 outputs",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "apex2",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/apex2.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/apex2.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/apex2.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/apex2.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_16_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_17_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_18_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_19_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_20_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_21_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_22_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_23_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_24_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_25_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_26_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_27_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_28_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_29_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_30_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_31_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_32_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_33_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_34_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_35_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_36_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_37_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_38_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_2_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "combinational"
+  ]
+}

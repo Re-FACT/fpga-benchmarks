@@ -1,0 +1,405 @@
+{
+  "format_version": "1.0",
+  "name": "ex5p",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit ex5p: combinational, 8 inputs, 63 outputs",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "ex5p",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ex5p.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/ex5p.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/ex5p.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ex5p.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_16_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_17_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_18_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_19_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_20_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_21_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_22_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_23_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_24_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_25_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_26_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_27_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_28_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_29_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_30_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_31_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_32_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_33_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_34_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_35_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_36_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_37_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_38_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_39_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_40_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_41_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_42_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_43_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_44_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_45_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_46_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_47_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_48_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_49_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_50_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_51_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_52_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_53_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_54_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_55_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_56_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_57_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_58_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_59_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_60_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_61_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_62_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "combinational"
+  ]
+}
