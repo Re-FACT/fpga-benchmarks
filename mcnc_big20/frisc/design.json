@@ -1,0 +1,731 @@
+{
+  "format_version": "1.0",
+  "name": "frisc",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit frisc (small RISC processor): sequential, 20 inputs, 116 outputs, 886 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "frisc",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/frisc.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/frisc.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/frisc.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/frisc.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of pclk"
+    }
+  },
+  "ports": [
+    {
+      "name": "tin_pdata_8_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_7_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "preset_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_2_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_9_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_1_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_4_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pclk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "pirq_0_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_10_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_3_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_6_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_15_15_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_11_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_14_14_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_12_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_5_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "preset",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tin_pdata_13_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pwr_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "piack_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_7_7_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_8_8_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_10_10_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_9_9_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakp_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_3_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_13_13_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdn",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_4_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "prd_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_15_15_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_1_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_14_14_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_5_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeakb_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaka_6_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaks_11_11_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_12_12_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ppeaki_2_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "paddress_0_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pdata_13_13_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ]
+}

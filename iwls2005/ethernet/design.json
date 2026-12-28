@@ -1,0 +1,341 @@
+{
+  "format_version": "1.0",
+  "name": "ethernet",
+  "version": "0.1.0",
+  "description": "10/100 Ethernet MAC with WISHBONE master and slave interfaces and MII management (OpenCores ethmac)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "eth_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/eth_clockgen.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_crc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_maccontrol.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_macstatus.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_miim.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_outputcontrol.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_random.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_receivecontrol.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_register.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_registers.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_rxaddrcheck.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_rxcounters.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_rxethmac.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_rxstatem.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_shiftreg.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_spram_256x32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_transmitcontrol.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_txcounters.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_txethmac.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_txstatem.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_wishbone.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/xilinx_dist_ram_16x32.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/eth_defines.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "tb/eth_cop.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ethernet.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i, mtx_clk_pad_i, mrx_clk_pad_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high",
+      "async": true
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "width": 10,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_wb_adr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_wb_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_wb_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_wb_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_wb_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_wb_cyc_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_wb_stb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_wb_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_wb_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mtx_clk_pad_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "mtxd_pad_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mtxen_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mtxerr_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mrx_clk_pad_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "mrxd_pad_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mrxdv_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mrxerr_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mcoll_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mcrs_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mdc_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "md_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "md_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "md_padoe_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "int_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "wishbone",
+    "ethernet",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "xilinx_dist_ram_16x32.v instantiates the Xilinx primitive RAM16X1D; eth_fifo.v uses it only when ETH_FIFO_XILINX is defined, which eth_defines.v leaves off.",
+    "tb/eth_cop.v is the WISHBONE traffic cop of the upstream testbench, not a testbench top; it is listed as extra_files."
+  ]
+}

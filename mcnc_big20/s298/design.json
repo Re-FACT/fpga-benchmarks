@@ -1,0 +1,101 @@
+{
+  "format_version": "1.0",
+  "name": "s298",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit s298 (ISCAS-89 sequential circuit s298): sequential, 4 inputs, 6 outputs, 14 flip-flops",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "s298",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/s298.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/s298.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/s298.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/s298.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "G0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "G1",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "G2",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "G117",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "G132",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "G66",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "G118",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "G133",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "G67",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "sequential",
+    "single-clock"
+  ]
+}

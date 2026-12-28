@@ -1,0 +1,309 @@
+{
+  "format_version": "1.0",
+  "name": "mem_ctrl",
+  "version": "0.1.0",
+  "description": "WISHBONE memory controller for SDRAM, SSRAM, flash and asynchronous memories (OpenCores mem_ctrl)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "mc_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/mc_adr_sel.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_cs_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_dp.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_incn_r.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_mem_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_obct.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_obct_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_rd_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_refresh.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_timing.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mc_wb_if.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/mc_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/mem_ctrl.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i, mc_clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high",
+      "async": true
+    },
+    {
+      "name": "wb_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "susp_req_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "resume_req_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "suspended_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "poc_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mc_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "mc_br_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mc_bg_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_ack_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mc_addr_pad_o",
+      "direction": "out",
+      "width": 24,
+      "function": "data"
+    },
+    {
+      "name": "mc_data_pad_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mc_data_pad_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mc_dp_pad_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mc_dp_pad_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mc_doe_pad_doe_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_dqm_pad_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mc_oe_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_we_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_cas_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_ras_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_cke_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_cs_pad_o_",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "mc_sts_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mc_rp_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_vpen_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_adsc_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_adv_pad_o_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_zz_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mc_coe_pad_coe_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "memory-controller",
+    "wishbone",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "mc_top.v uses nets that it does not declare (for example mc_sts_ir and cs_le_d); Verilog declares them implicitly and Yosys warns."
+  ]
+}

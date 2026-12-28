@@ -1,0 +1,127 @@
+{
+  "format_version": "1.0",
+  "name": "simple_spi",
+  "version": "0.1.0",
+  "description": "Simple SPI master with WISHBONE interface and 4-entry FIFOs (OpenCores simple_spi)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "simple_spi_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/fifo4.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/simple_spi_top.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/simple_spi.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "adr_i",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dat_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "dat_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sck_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mosi_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "miso_i",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "wishbone",
+    "spi",
+    "single-clock"
+  ],
+  "known_issues": [
+    "Both files `include timescale.v (between synopsys translate_off and translate_on), which the IWLS 2005 set does not have for this core; rtl/timescale.v was added here as a copy of the one of the i2c core by the same author (`timescale 1ns / 10ps)."
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "format_version": "1.0",
+  "name": "wb_dma",
+  "version": "0.1.0",
+  "description": "WISHBONE DMA controller (OpenCores wb_dma)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "wb_dma_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_ch_arb.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_ch_pri_enc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_ch_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_ch_sel.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_de.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_inc30r.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_pri_enc_sub.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_wb_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_wb_mast.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wb_dma_wb_slv.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/wb_dma_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wb_dma.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high",
+      "async": true
+    },
+    {
+      "name": "wb0s_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0s_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb0_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb0_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb0_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb0_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0_rty_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0m_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0m_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0_addr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb0_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb0_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0_cyc_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0_stb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb0_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb0_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb0_rty_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1s_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1s_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb1_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1_rty_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1m_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1m_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1_addr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb1_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb1_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1_cyc_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1_stb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb1_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb1_rty_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dma_req_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dma_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dma_nd_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dma_rest_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "intb_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "dma",
+    "wishbone",
+    "single-clock"
+  ]
+}
