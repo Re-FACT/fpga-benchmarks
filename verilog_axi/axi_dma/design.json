@@ -1,0 +1,496 @@
+{
+  "format_version": "1.0",
+  "name": "axi_dma",
+  "version": "0.1.0",
+  "description": "AXI4 DMA engine between an AXI4 memory interface and AXI4-Stream, with descriptor interfaces",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-axi",
+    "revision": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53"
+  },
+  "top": "axi_dma",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/axi_dma.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_dma_rd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axi_dma_wr.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/axi_dma.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "s_axis_read_desc_addr",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_len",
+      "direction": "in",
+      "width": 20,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_tag",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_id",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_dest",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_user",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_read_desc_ready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_desc_status_tag",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_desc_status_error",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_desc_status_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tkeep",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tdest",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_read_data_tuser",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_desc_addr",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_desc_len",
+      "direction": "in",
+      "width": 20,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_desc_tag",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_desc_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_desc_ready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_len",
+      "direction": "out",
+      "width": 20,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_tag",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_id",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_dest",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_user",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_error",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_write_desc_status_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tkeep",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tdest",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "s_axis_write_data_tuser",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awaddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_awready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_wready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_bready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arid",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_araddr",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlen",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arsize",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arburst",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arlock",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arcache",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arprot",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_arready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rid",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rresp",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axi_rready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "read_enable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "write_enable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "write_abort",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-axi",
+    "axi",
+    "dma",
+    "axi-stream",
+    "single-clock"
+  ],
+  "known_issues": [
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}

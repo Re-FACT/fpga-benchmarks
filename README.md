@@ -53,3 +53,5 @@ Suites are added one at a time; each suite is a top-level directory of design di
 - [`iwls2005/`](iwls2005): 22 designs of the IWLS 2005 benchmark set (OpenCores cores), copied from the OpenFPGA repository; aes_core and des each give two designs, one per top. The PCI bridge is not in it yet: it has more RTL files than the specification allows.
 - [`mcnc_big20/`](mcnc_big20): the 20 large MCNC circuits that OpenFPGA uses, each as Verilog, as a BLIF netlist and with its switching activity, copied from the OpenFPGA repository.
 - [`epfl/`](epfl): the 20 circuits of the EPFL Combinational Benchmark Suite (10 arithmetic, 10 random/control), as Verilog and BLIF, copied from lsils/benchmarks; hyp is BLIF only, as its Verilog is over the size limit.
+- [`verilog_ethernet/`](verilog_ethernet): 8 tops of Alex Forencich's verilog-ethernet: 1G and 10G/25G MACs with FIFOs, the 10G BASE-R PHY, the UDP/IP stacks and the PTP clock, each with the files it uses.
+- [`verilog_axi/`](verilog_axi): 10 tops of Alex Forencich's verilog-axi: AXI and AXI-Lite crossbars and interconnect, DMA engines, RAM, FIFOs, a virtual FIFO, a clock-domain crossing and a width adapter.

@@ -1,0 +1,326 @@
+{
+  "format_version": "1.0",
+  "name": "eth_mac_10g_fifo",
+  "version": "0.1.0",
+  "description": "10G/25G Ethernet MAC with a 64-bit XGMII interface and asynchronous TX and RX FIFOs",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/alexforencich/verilog-ethernet",
+    "revision": "77320a9471d19c7dd383914bc049e02d9f4f1ffb"
+  },
+  "top": "eth_mac_10g_fifo",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/axis_adapter.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_async_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_async_fifo_adapter.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_xgmii_rx_32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_xgmii_rx_64.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_xgmii_tx_32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axis_xgmii_tx_64.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_mac_10g.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/eth_mac_10g_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/lfsr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mac_ctrl_rx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mac_ctrl_tx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mac_pause_ctrl_rx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/mac_pause_ctrl_tx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ptp_clock_cdc.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/eth_mac_10g_fifo.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of rx_clk, tx_clk, logic_clk, ptp_sample_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "rx_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rx_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "tx_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tx_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "logic_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "logic_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "ptp_sample_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tx_axis_tdata",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "tx_axis_tkeep",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "tx_axis_tvalid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tx_axis_tready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_axis_tlast",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tx_axis_tuser",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tx_ptp_ts_96",
+      "direction": "out",
+      "width": 96,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tx_ptp_ts_tag",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tx_ptp_ts_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m_axis_tx_ptp_ts_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tdata",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tkeep",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tlast",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_axis_tuser",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "xgmii_rxd",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_rxc",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_txd",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "xgmii_txc",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "tx_error_underflow",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_fifo_overflow",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_fifo_bad_frame",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_fifo_good_frame",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_error_bad_frame",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_error_bad_fcs",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_fifo_overflow",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_fifo_bad_frame",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_fifo_good_frame",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ptp_ts_96",
+      "direction": "in",
+      "width": 96,
+      "function": "data"
+    },
+    {
+      "name": "ptp_ts_step",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cfg_ifg",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "cfg_tx_enable",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cfg_rx_enable",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "verilog-ethernet",
+    "ethernet",
+    "mac",
+    "10g",
+    "fifo",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "Yosys 0.62 did not finish elaborating this design within 5 minutes when this directory was made: lfsr.v computes its masks with constant functions that are slow to evaluate. Icarus Verilog and Verilator read it at once.",
+    "Upstream is deprecated: its README says that https://github.com/fpganinja/taxi supersedes it."
+  ]
+}
