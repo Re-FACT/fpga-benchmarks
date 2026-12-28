@@ -1,0 +1,48 @@
+{
+  "format_version": "1.0",
+  "name": "dec",
+  "version": "0.1.0",
+  "description": "EPFL combinational benchmark dec: decoder, 8 inputs, 256 outputs",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lsils/benchmarks",
+    "revision": "82d8cc6910419298e713a46644ed59fd3df53038"
+  },
+  "top": "dec",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/dec.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/dec.blif"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/dec.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "tags": [
+    "epfl",
+    "combinational",
+    "random-control"
+  ],
+  "known_issues": [
+    "The Verilog module is dec and the BLIF model is top: the two views name the circuit differently upstream."
+  ]
+}

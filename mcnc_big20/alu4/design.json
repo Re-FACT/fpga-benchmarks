@@ -1,0 +1,160 @@
+{
+  "format_version": "1.0",
+  "name": "alu4",
+  "version": "0.1.0",
+  "description": "MCNC benchmark circuit alu4: combinational, 14 inputs, 8 outputs",
+  "license": "LicenseRef-mcnc-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "alu4",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/alu4.v"
+    },
+    {
+      "type": "netlist",
+      "path": "netlist/alu4.blif"
+    },
+    {
+      "type": "activity",
+      "path": "activity/alu4.act"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/alu4.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of the virtual clock that times inputs to outputs"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_0_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_1_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_2_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_3_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_4_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_5_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_6_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_7_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_8_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_9_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_10_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_11_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_12_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_13_",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_0_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_1_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_2_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_3_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_4_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_5_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_6_",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_7_",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "mcnc",
+    "combinational"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "format_version": "1.0",
+  "name": "usb_funct",
+  "version": "0.1.0",
+  "description": "USB 1.1 function core with UTMI and WISHBONE interfaces (OpenCores usb)",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lnis-uofu/OpenFPGA",
+    "revision": "b939993e873582fef845a0f5a288f70f4ede63c1"
+  },
+  "top": "usbf_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_crc16.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_crc5.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_ep_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_ep_rf_dummy.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_idma.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_mem_arb.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_pa.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_pd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_pe.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_pl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_rf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_utmi_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_utmi_ls.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/usbf_wb.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/usbf_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/usb_funct.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i, phy_clk_pad_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "wb_addr_i",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "wb_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "intb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dma_req_o",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "dma_ack_i",
+      "direction": "in",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "susp_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "resume_req_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "phy_clk_pad_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "phy_rst_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "DataOut_pad_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "TxValid_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "TxReady_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "RxValid_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "RxActive_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "RxError_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "DataIn_pad_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "XcvSelect_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "TermSel_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "SuspendM_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "LineState_pad_i",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "OpMode_pad_o",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "usb_vbus_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "VControl_Load_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "VControl_pad_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "VStatus_pad_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "sram_adr_o",
+      "direction": "out",
+      "width": 15,
+      "function": "data"
+    },
+    {
+      "name": "sram_data_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "sram_data_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "sram_re_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sram_we_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "iwls2005",
+    "opencores",
+    "communication",
+    "wishbone",
+    "usb",
+    "multi-clock"
+  ],
+  "known_issues": [
+    "usbf_pl.v uses send_zero_length without declaring it; Verilog declares it implicitly and Yosys warns."
+  ]
+}
